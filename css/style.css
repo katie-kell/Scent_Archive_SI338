@@ -1,0 +1,1096 @@
+/* Fonts from google fonts*/
+
+/* Cormorant Garamond - Heading */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+/* Jost - Body */
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap');
+
+/* colors branding kit */
+
+:root {
+    --cream: #F8F5ED;
+    --green: #303D2B;
+    --mist: #DADBCD;
+}
+
+
+/* Branding Style Guide */
+
+body {
+    margin: 0;
+    font-family: 'Jost', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--green);
+    background-color: var(--cream);
+
+/* overlapping diagonal gradients to create an interesting texture */
+/* resource: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/repeating-linear-gradient */
+
+    background-image: 
+        repeating-linear-gradient(
+            45deg,
+            rgba(83, 71, 48, 0.04) 0px,
+            rgba(83, 71, 48, 0.04) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            135deg,
+            rgba(83, 71, 48, 0.04) 0px,
+            rgba(83, 71, 48, 0.04) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+}
+
+
+/* Typography */
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 48px;
+}
+
+h2 {
+    font-size: 32px;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+a {
+    color: var(--green);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+
+/* logo */
+
+.logo {
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* nav bar */
+
+header {
+    padding: 20px;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    background-color: var(--cream);
+    border-radius: 100px;
+    padding: 12px 35px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+
+    box-shadow: 0 8px 37px rgba(48, 61, 43, 0.42);
+}
+
+/* nav links alignment */
+
+header nav a:first-child {
+    margin-right: auto;
+}
+
+header nav a {
+    text-decoration: none;
+    font-size: 18px;
+}
+
+header nav button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+header nav a:hover,
+header nav button:hover {
+    text-decoration: underline;
+}
+
+header nav a[aria-current="page"] {
+    text-decoration: underline;
+}
+
+
+/* position navigation over hero image */
+
+.home header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+
+/* home hero */
+
+.home .hero {
+    background-image:
+        linear-gradient(
+            rgba(248, 245, 237, 0.45),
+            rgba(248, 245, 237, 0.45)
+        ),
+        url("../images/hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 85vh;
+    box-sizing: border-box;
+    padding: 160px 24px 80px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.home .hero h1 {
+    font-size: clamp(42px, 7vw, 100px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0;
+}
+
+.home .hero p {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    margin: 25px 0;
+}
+
+
+/* hero button */
+
+.hero-button {
+    background-color: var(--cream);
+    color: var(--green);
+    padding: 12px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: 1px solid var(--green);
+}
+
+.hero-button:hover {
+    background-color: var(--green);
+    color: var(--cream);
+}
+
+
+/* fragrance collection */
+
+.collection {
+    padding: 60px 30px;
+    text-align: center;
+}
+
+.collection h2 {
+    font-size: 48px;
+    font-weight: 400;
+    margin-top: 0;
+}
+
+.collection-intro {
+    margin-top: -20px;
+    margin-bottom: 30px;
+}
+
+
+/* fragrance filters */
+
+.fragrance-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+.fragrance-filters select {
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--green);
+    background-color: var(--cream);
+    border: 1px solid var(--green);
+    border-radius: 100px;
+    padding: 12px 20px;
+    min-width: 160px;
+    cursor: pointer;
+
+    appearance: none;
+    background-image: url("../images/arrow.svg");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 12px;
+}
+
+#clear-filters {
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.fragrance-filters select:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
+
+
+/* fragrancegrid */
+
+.fragrance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* fragrance cards */
+
+.fragrance-card {
+    width: 100%;
+    min-width: 0;
+    perspective: 1000px;
+}
+
+.card-inner {
+    display: grid;
+    position: relative;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+
+/* front and back card style */
+
+.card-front,
+.card-back {
+    grid-area: 1 / 1;
+    background-color: var(--cream);
+    border: 1px solid var(--green);
+    border-radius: 150px 150px 0 0;
+    padding: 30px;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+
+/* card front (not shared) */
+
+.card-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.card-front img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+}
+
+.card-front h3 {
+    font-size: 30px;
+    font-style: italic;
+    margin: 15px 0 5px;
+}
+
+.brand {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+
+/* scent families tags */
+
+.scent-families {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+}
+
+.scent-tag {
+    border: 1px solid var(--green);
+    border-radius: 100px;
+    padding: 4px 10px;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+
+/* card back (not shared) */
+
+.card-back {
+    transform: rotateY(180deg);
+    padding: 65px 25px 25px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.card-back h3 {
+    font-size: 30px;
+    font-style: italic;
+    text-align: center;
+    margin: 0 0 15px;
+}
+
+.card-back p {
+    margin: 10px 0;
+}
+
+.description {
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--green);
+}
+
+
+/* card flip animation
+Resource: https://www.w3schools.com/howto/howto_css_flip_card.asp
+Added :focus so keyboard users can also flip the card for accessibility */
+
+.fragrance-card:hover .card-inner,
+.fragrance-card:focus .card-inner {
+    transform: rotateY(180deg);
+}
+
+
+/* discover more section */
+
+.discover-more {
+    text-align: center;
+    padding: 60px 20px 80px;
+    background-color: var(--mist);
+}
+
+.discover-more h2 {
+    font-size: 48px;
+    font-style: italic;
+    margin: 0;
+}
+
+.discover-more p {
+    max-width: 450px;
+    margin: 20px auto 30px;
+}
+
+.discover-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.discover-buttons a {
+    padding: 12px 25px;
+    border: 1px solid var(--green);
+    border-radius: 100px;
+    text-decoration: none;
+    background-color: var(--green);
+    color: var(--cream);
+}
+
+.discover-buttons a:hover {
+    background-color: var(--cream);
+    color: var(--green);
+}
+
+
+/* footer */
+
+footer {
+    background-color: var(--green);
+    color: var(--cream);
+    padding: 60px 60px 30px;
+}
+
+footer a {
+    color: var(--cream);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer h2 {
+    font-size: 28px;
+    margin-top: 0;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--cream);
+}
+
+
+/* accessibility */
+
+.skip {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+}
+
+.skip:focus {
+    top: 10px;
+    background-color: var(--cream);
+    color: var(--green);
+    padding: 10px;
+    z-index: 1000;
+}
+
+a:focus-visible,
+button:focus-visible,
+.fragrance-card:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
+
+footer a:focus-visible {
+    outline-color: var(--cream);
+}
+
+
+/* desktop breakpoint */
+
+@media (min-width: 1025px) {
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        gap: 80px;
+    }
+
+    .footer-about {
+        max-width: 500px;
+    }
+
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+
+/* tablet breakpoint */
+
+@media (max-width: 1024px) {
+
+    .fragrance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 750px;
+    }
+}
+
+
+/* mobile breakpoint */
+
+@media (max-width: 600px) {
+
+    header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding: 15px 20px;
+        border-radius: 30px;
+        box-shadow: 0 8px 37px rgba(48, 61, 43, 0.42);
+    }
+
+    header nav a:first-child {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .logo {
+        width: 200px;
+        margin: 0 auto;
+    }
+
+    .home .hero {
+        padding-top: 220px;
+    }
+
+    .collection {
+        padding: 40px 20px;
+    }
+
+    .collection h2 {
+        font-size: 36px;
+    }
+
+    .fragrance-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+        gap: 25px;
+    }
+
+    footer {
+        padding: 40px 25px 25px;
+    }
+}
+
+
+/* disabling flip animation for users that can't use hover */
+/* displaying the front and back of each card vertically so all the content is accessible */
+/* resource: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover */
+
+@media (hover: none) {
+
+    .card-inner {
+        display: block;
+        height: auto;
+    }
+
+    .card-back {
+        transform: none;
+        border-radius: 0;
+        border-top: none;
+        padding: 25px;
+    }
+
+    .fragrance-card:hover .card-inner,
+    .fragrance-card:focus .card-inner {
+        transform: none;
+    }
+}
+
+
+/* reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card-inner {
+        transition: none;
+    }
+}
+
+/* explore page */
+
+.explore-intro {
+    text-align: center;
+    padding: 80px 20px 60px;
+}
+
+.explore-intro h1 {
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 400;
+    font-style: italic;
+    margin: 0;
+}
+
+.explore-intro p {
+    font-size: 18px;
+    max-width: 600px;
+    margin: 20px auto 0;
+}
+
+.explore-collection {
+    padding: 50px 30px 80px;
+    text-align: center;
+    border-top: 1px solid var(--green);
+}
+
+.explore-collection h2 {
+    font-size: 48px;
+    font-weight: 400;
+    margin-top: 0;
+}
+
+/* explore fragrance imgs */
+
+.explore-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+/* explore grid */
+
+.explore-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* explore tablet breakpoint */
+
+@media (max-width: 1024px) {
+    .explore-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* explore mobile breakpoint */
+
+@media (max-width: 600px) {
+    .explore-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* explore cards */
+
+.explore-card {
+    background-color: var(--cream);
+    border: 1px solid var(--green);
+    padding: 30px;
+    text-align: center;
+    min-width: 0;
+}
+
+.explore-card h3 {
+    font-size: 30px;
+    font-style: italic;
+    margin: 15px 0 5px;
+}
+
+.radar-chart {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.radar-chart svg {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+}
+
+/* learn page hero*/
+
+.learn-intro {
+    background-image:
+        linear-gradient(
+            rgba(248, 245, 237, 0.45),
+            rgba(248, 245, 237, 0.45)
+        ),
+        url("../images/learn-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    min-height: 60vh;
+    padding: 60px 25px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+
+.learn-intro h1 {
+    font-size: clamp(48px, 8vw, 110px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0;
+    color: var(--cream);
+}
+
+.learn-intro p {
+    font-size: 18px;
+    max-width: 500px;
+    margin: 25px auto 0;
+    color: var(--cream);
+}
+
+/* position navigation over hero image */
+
+.learn header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.learn-intro {
+    padding-top: 160px;
+}
+
+/* learn page mobile breakpoint */
+
+@media (max-width: 600px) {
+    .learn-intro {
+        padding-top: 220px;
+    }
+}
+
+/* anatomy of a fragrance */
+
+.fragrance-anatomy {
+    background-color: var(--mist);
+    padding: 80px 30px;
+}
+
+.fragrance-anatomy h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-style: italic;
+    text-align: center;
+    margin: 0;
+}
+
+.anatomy-intro {
+    text-align: center;
+    margin: 15px auto 50px;
+}
+
+/* 2 column layout grid */
+
+.anatomy-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* fragrance pyramid */
+
+.fragrance-pyramid svg {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+}
+
+/* note explanations */
+
+.note-detail {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--green);
+}
+
+.note-detail:last-child {
+    border-bottom: none;
+}
+
+.note-detail span {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.note-detail h3 {
+    font-size: 36px;
+    font-style: italic;
+    margin: 10px 0;
+}
+
+.note-detail p {
+    margin: 8px 0;
+}
+
+.note-examples {
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* mobile layout for anatomy of a fragrance */
+
+@media (max-width: 600px) {
+    .anatomy-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .fragrance-anatomy {
+        padding: 50px 25px;
+    }
+
+    .fragrance-pyramid svg {
+        max-width: 300px;
+    }
+}
+
+/* fragrance concentrations */
+
+.fragrance-concentrations {
+    padding: 80px 30px;
+    text-align: center;
+}
+
+.section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.fragrance-concentrations h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-style: italic;
+    margin: 15px 0;
+}
+
+.concentration-intro {
+    max-width: 500px;
+    margin: 0 auto 60px;
+}
+
+/* bottle imgs grid */
+
+.concentration-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.concentration-bottle img {
+    width: 100%;
+    max-width: 140px;
+    height: 200px;
+    object-fit: contain;
+}
+
+.concentration-bottle h3 {
+    font-size: 24px;
+    margin: 20px 0 0;
+}
+
+.concentration-caption {
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 35px;
+}
+
+
+@media (max-width: 600px) {
+    .concentration-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 20px;
+    }
+
+    .concentration-bottle:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .fragrance-concentrations {
+        padding: 50px 25px;
+    }
+}
+
+.concentration-paragraph {
+    max-width: 800px;
+    margin: 30px auto 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* before you buy */
+
+.fragrance-tips {
+    background-color: var(--mist);
+    padding: 80px 30px;
+    text-align: center;
+}
+
+.fragrance-tips h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-style: italic;
+    margin: 15px 0;
+}
+
+.tips-intro {
+    margin-bottom: 50px;
+}
+
+/* tips grid */
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tip {
+    text-align: left;
+}
+
+.tip img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.tip h3 {
+    font-size: 36px;
+    font-style: italic;
+    margin: 20px 0 10px;
+}
+
+.tip p {
+    margin: 0;
+}
+
+/* mobile breakpoint before you buy */
+
+@media (max-width: 600px) {
+    .tips-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+        gap: 40px;
+    }
+
+    .fragrance-tips {
+        padding: 50px 25px;
+    }
+}
+
+/* 404 page */
+
+.error-content {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.error-content .logo {
+    width: 240px;
+    margin-bottom: 30px;
+}
+
+.error-content h1 {
+    font-size: clamp(120px, 20vw, 250px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1;
+    margin: 0;
+}
+
+.error-content h2 {
+    font-size: 48px;
+    font-style: italic;
+    margin: 15px 0;
+}
+
+.error-content p {
+    margin: 0 0 30px;
+}
+
+.error-content .hero-button {
+    background-color: var(--green);
+    color: var(--cream);
+}
+
+.error-content .hero-button:hover {
+    background-color: var(--cream);
+    color: var(--green);
+}
+
+/* fragrance search */
+
+.fragrance-search {
+    margin-bottom: 20px;
+}
+
+.fragrance-search input {
+    width: 100%;
+    max-width: 350px;
+    box-sizing: border-box;
+    padding: 12px 20px;
+    border: 1px solid var(--green);
+    border-radius: 100px;
+    background-color: var(--cream);
+    color: var(--green);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.fragrance-search input:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
+
+/* Search Cancel Button styling */
+/* AI disclosure: I didn't like how the default search cancel button looked on my website, 
+/* so I asked AI how to replace it with a custom X-shaped icon using clip-path 
+/* other resource that taught me how to use clip path:https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path */
+
+.fragrance-search input::-webkit-search-cancel-button {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background-color: var(--green);
+    clip-path: polygon(
+        15% 0%, 50% 35%, 85% 0%, 100% 15%,
+        65% 50%, 100% 85%, 85% 100%, 50% 65%,
+        15% 100%, 0% 85%, 35% 50%, 0% 15%
+    );
+    cursor: pointer;
+}
