@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Scent Archive</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top" class="home">
+
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" aria-current="page">
+                <img src="images/logo.png" alt="The Scent Archive — Home" class="logo">
+            </a>
+            <a href="explore.html">Explore</a>
+            <a href="learn.html">Learn</a>
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <section class="hero">
+
+            <p>THE SCENT ARCHIVE</p>
+
+            <h1>Without perfume,<br>
+                <em>the skin is silent.</em>
+            </h1>
+
+            <p>An interactive archive for exploring the world of fragrance.</p>
+
+            <a href="#collection" class="hero-button">Discover the Collection</a>
+        </section>
+
+        <section class="collection" id="collection">
+            <h2>Discover the Collection</h2>
+            <p class="collection-intro">
+                Find a fragrance through the notes you love.
+            </p>
+
+            <div class="fragrance-search">
+                <input type="search" id="fragrance-search" placeholder="Search fragrances..."
+                    aria-label="Search fragrances">
+            </div>
+
+            <div class="fragrance-filters">
+
+                <select id="top-filter" aria-label="Filter by top notes">
+                    <option value="">Top notes</option>
+                </select>
+
+                <select id="middle-filter" aria-label="Filter by middle notes">
+                    <option value="">Middle notes</option>
+                </select>
+
+                <select id="base-filter" aria-label="Filter by base notes">
+                    <option value="">Base notes</option>
+                </select>
+
+                <button type="button" id="clear-filters">
+                    Clear filters
+                </button>
+
+            </div>
+
+            <div class="fragrance-grid" id="fragrance-grid">
+            </div>
+        </section>
+        <section class="discover-more">
+            <h2>What makes a fragrance?</h2>
+            <p>Explore what goes into a fragrance and how different notes complement one another.</p>
+
+            <div class="discover-buttons">
+                <a href="explore.html">Explore the collection</a>
+                <a href="learn.html">Learn about fragrance</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-nav">
+                <h2>Navigate</h2>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="explore.html">Explore fragrances</a></li>
+                    <li><a href="learn.html">Learn about scent</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-about">
+                <h2>About the Archive</h2>
+                <p>Created for anyone interested in fragrance.
+                    This archive is made with love and passion
+                    for the art of perfumery.</p>
+                <p>Designed &amp; developed by Katie Kell.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 The Scent Archive. Designed & developed by Katie Kell.</p>
+            <a href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <script src="js/fragrances.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
